@@ -1,26 +1,185 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-navy: #142b43;
+  --color-navy-light: #203d59;
+  --color-gold: #a98245;
+  --color-gold-light: #c8a468;
+  --color-gold-deep: #7f6132;
+  --color-ivory: #f7f6f2;
+  --color-sand: #eeece6;
+  --color-ink: #202b36;
+  --color-muted: #65717c;
+  --color-border: #e3e0d8;
+
+  --header-height: 80px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 24px);
+    -webkit-text-size-adjust: 100%;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply bg-white font-body text-[16px] leading-[1.75] text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-medium text-navy;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-navy);
+    color: #fff;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-site {
+    width: min(100% - 40px, 1200px);
+    margin-inline: auto;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+
+  /* Small uppercase label above headings */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[12px] font-semibold uppercase tracking-eyebrow text-gold-deep;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-current;
+  }
+
+  .eyebrow-light {
+    @apply text-gold-light;
+  }
+
+  .heading-display {
+    @apply font-heading font-medium;
+    font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  .heading-section {
+    @apply font-heading font-medium;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    @apply text-lg leading-relaxed text-muted md:text-xl;
+  }
+
+  /* Long-form copy */
+  .prose-legal > * + * {
+    @apply mt-5;
+  }
+
+  .prose-legal p {
+    @apply text-[17px] leading-[1.85] text-ink/90;
+  }
+
+  /* Underline that grows on hover, for text links */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Faint architectural grid used on dark hero sections */
+  .bg-architectural {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 96px 96px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-site {
+    width: min(100% - 32px, 1200px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Scroll-linked reveal. Progressive enhancement only: browsers without
+ * scroll-driven animations, and users who prefer reduced motion, see the
+ * content immediately with no hidden state.
+ */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
 }
