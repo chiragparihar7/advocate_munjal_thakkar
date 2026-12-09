@@ -5,7 +5,11 @@ import DisclaimerDialog from "@/components/layout/DisclaimerDialog";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import { site } from "@/data/site";
+import { getDefaultSocialImages, getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
+
+const siteUrl = getSiteUrl();
+const socialImages = getDefaultSocialImages();
 
 const headingFont = Playfair_Display({
   subsets: ["latin"],
@@ -21,26 +25,26 @@ const bodyFont = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
     default: site.title,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: site.locale,
     siteName: site.name,
-    url: "/",
     title: site.title,
     description: site.description,
+    ...(socialImages.length > 0 ? { images: socialImages } : {}),
   },
   twitter: {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
+    ...(socialImages.length > 0 ? { images: socialImages } : {}),
   },
   robots: {
     index: true,

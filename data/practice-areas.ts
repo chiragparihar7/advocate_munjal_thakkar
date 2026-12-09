@@ -717,3 +717,20 @@ export function getRelatedPracticeAreas(area: PracticeArea): PracticeArea[] {
     .map((slug) => getPracticeArea(slug))
     .filter((item): item is PracticeArea => item !== undefined);
 }
+
+/** Compact, serialisable practice-area navigation data (for menus). */
+export interface PracticeMenuGroup {
+  id: PracticeCategoryId;
+  title: string;
+  areas: Array<{ slug: string; title: string }>;
+}
+
+export function getPracticeMenu(): PracticeMenuGroup[] {
+  return practiceCategories
+    .map((category) => ({
+      id: category.id,
+      title: category.title,
+      areas: getPracticeAreasByCategory(category.id).map(({ slug, title }) => ({ slug, title })),
+    }))
+    .filter((group) => group.areas.length > 0);
+}

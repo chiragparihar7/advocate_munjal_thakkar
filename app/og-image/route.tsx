@@ -1,12 +1,14 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/data/site";
 
-export const alt = site.title;
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const size = { width: 1200, height: 630 };
 
-/** Default Open Graph image, generated at build time. */
-export default function OpengraphImage() {
+/**
+ * Default social sharing image (1200x630 PNG), prerendered at build time.
+ * Referenced from page metadata only when `site.url` is configured, so no
+ * localhost or placeholder image URL is ever published.
+ */
+export function GET() {
   return new ImageResponse(
     (
       <div

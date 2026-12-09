@@ -51,6 +51,10 @@ module.exports = {
           from: { opacity: "0", transform: "translateY(18px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        "menu-in": {
+          from: { opacity: "0", transform: "translateY(-6px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
         "image-reveal": {
           from: { clipPath: "inset(100% 0 0 0)" },
           to: { clipPath: "inset(0 0 0 0)" },
@@ -59,6 +63,7 @@ module.exports = {
       animation: {
         "fade-up": "fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both",
         "image-reveal": "image-reveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "menu-in": "menu-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
     },
   },

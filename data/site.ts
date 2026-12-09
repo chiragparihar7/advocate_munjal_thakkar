@@ -10,6 +10,8 @@
 export interface NavItem {
   label: string;
   href: string;
+  /** Renders a dropdown menu for this item in the main navigation. */
+  menu?: "practice-areas";
 }
 
 export interface OfficeHoursEntry {
@@ -60,8 +62,13 @@ export interface SiteConfig {
   shortName: string;
   title: string;
   description: string;
-  /** Canonical production URL without a trailing slash. PLACEHOLDER. */
-  url: string;
+  /**
+   * Canonical production URL without a trailing slash, e.g.
+   * "https://www.example-domain.in". Leave `null` until the real domain is
+   * confirmed: absolute URLs (canonical links, sitemap, structured data)
+   * are omitted rather than generated with a placeholder domain.
+   */
+  url: string | null;
   locale: string;
   /**
    * While `true`, pages show notes marking content that must be verified
@@ -69,6 +76,8 @@ export interface SiteConfig {
    */
   showReviewNotes: boolean;
   navigation: NavItem[];
+  /** Policy pages linked from the footer. */
+  legalLinks: NavItem[];
   contact: ContactDetails;
   officeHours: OfficeHoursEntry[];
   officeHoursNote: string;
@@ -90,15 +99,22 @@ export const site: SiteConfig = {
   title: "Advocate Munjal Thakkar | Advocate & Legal Consultant",
   description:
     "Information about the legal practice of Advocate Munjal Thakkar, including areas of practice, professional background and office contact details.",
-  url: "https://www.example.com", // PLACEHOLDER: replace with the live domain
+  url: null, // FOR REVIEW: set the confirmed production domain before launch
   locale: "en_IN",
   showReviewNotes: true,
 
   navigation: [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
-    { label: "Practice Areas", href: "/practice-areas" },
+    { label: "Practice Areas", href: "/practice-areas", menu: "practice-areas" },
+    { label: "Legal Articles", href: "/articles" },
     { label: "Contact", href: "/contact" },
+  ],
+
+  legalLinks: [
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms and Conditions", href: "/terms" },
+    { label: "Disclaimer", href: "/disclaimer" },
   ],
 
   contact: {

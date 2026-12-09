@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { site } from "@/data/site";
+import JsonLd from "@/components/ui/JsonLd";
 import { cn } from "@/lib/cn";
+import { absoluteUrl } from "@/lib/site-url";
 
 export interface BreadcrumbItem {
   label: string;
@@ -20,6 +21,9 @@ export default function Breadcrumb({ items, tone = "light", className }: Breadcr
   const light = tone === "light";
   const trail: BreadcrumbItem[] = [{ label: "Home", href: "/" }, ...items];
 
+  // Structured data needs absolute URLs, so it is emitted only once a real
+  // production domain is configured in site.url.
+  const canEmitStructuredData = absoluteUrl("/") !== null;
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -27,7 +31,7 @@ export default function Breadcrumb({ items, tone = "light", className }: Breadcr
       "@type": "ListItem",
       position: index + 1,
       name: item.label,
-      ...(item.href ? { item: `${site.url}${item.href === "/" ? "" : item.href}` } : {}),
+      ...(item.href ? { item: absoluteUrl(item.href) } : {}),
     })),
   };
 
@@ -64,10 +68,7 @@ export default function Breadcrumb({ items, tone = "light", className }: Breadcr
           );
         })}
       </ol>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      {canEmitStructuredData ? <JsonLd data={structuredData} /> : null}
     </nav>
   );
 }
